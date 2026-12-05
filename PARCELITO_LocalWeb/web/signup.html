@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcelito Signup</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Zen+Dots&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="signup-bg"> 
+        <!-- LEFT SIDE:  -->
+        <div class="left-panel1">
+             <div class="logo-stack">
+        <img src="PICTURES/MAIN LOGO.png" alt="logo" class="main-logo">
+        <img src="PICTURES/Parcelito word logo.png" alt="PARCELITO" class="parcelito-word-logo">
+</div>
+        </div>
+        
+        <!-- RIGHT SIDE -->
+        <div class="right-panel1">
+            <div class="signup-header">
+                <img src="PICTURES/SECOND LOGO.png" alt="Signup Icon" class="signup-icon">
+                <h2>Create Your<br>Account</h2>
+            </div>
+
+            <p>Join Parcelito and keep your deliveries safe and updated!</p>
+
+            <form id="signup-form">
+                <input type="text" name="username" autocomplete="username" placeholder="Enter Username" required>
+                <input type="password" name="password" autocomplete="new-password" placeholder="Enter Password" required>
+                <button type="submit" class="btn-signup">Sign Up</button>           
+            </form>
+
+            <div class="login-redirect">
+                <label>Already have an account? <a href="login.html">Log In</a></label>
+            </div>
+        </div>
+    </div>
+
+<script>document.getElementById('signup-form').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{const r=await fetch('/api/auth/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:f.get('username'),password:f.get('password')})});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');location.href='/dashboard.html';}catch(err){alert(err.message);}});</script>
+</body>
+</html>

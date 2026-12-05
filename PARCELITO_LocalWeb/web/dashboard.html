@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcelito</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="integration.css">
+
+</head>
+
+<body>
+    <div class="main-container">
+        <header>
+            <div class="left-header">
+                <img src="PICTURES/Parcelito word logo.png" alt="Cat Logo" class="logo">
+                <h1>Parcelito</h1> 
+            </div>
+
+            <div class="real-time-display">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="connectivity">Waiting for device</span>
+                </div>
+                <span class="divider">|</span>
+                <span class="date-time"><span id="clock"></span></span>
+                <img src="PICTURES/SECOND LOGO.png" alt="User Profile Picture" class="profile-pic">
+            </div>
+        </header>
+
+    
+        <div class="card-status">
+            <!-- Parcel Status Card 1 -->
+                <div class="parcel-status">
+                    <img src="PICTURES/MAIN LOGO.png" alt="Parcel Status Image" class="parcel-status-image">
+                    <h6>Parcel Status</h6>
+                    <p class="card-desc">Shows whether a parcel has been detected or received.</p>
+
+                    <div class="info-field-1" id="parcelValue">--
+                    </div>
+
+                </div>
+                
+            <!-- Parcel Weight Card 2 -->   
+                <div class="parcel-weight">
+                    <img src="PICTURES/MAIN LOGO.png" alt="Parcel Weight Image" class="parcel-status-image">
+                    <h6>Parcel Weight</h6>
+                    <p class="card-desc">Displays the detected parcel weight.</p>
+
+                    <div class="info-field-2" id="weightValue">--
+                    </div>
+                    
+                </div>
+
+            <!-- Lock Status Card 3 -->
+                <div class="lock-status">
+                    <img src="PICTURES/MAIN LOGO.png" alt="Lock Status Image" class="parcel-status-image">
+                    <h6>Lock Status</h6>
+                    <p class="card-desc">Shows whether the parcel box is locked or unlocked.</p>
+
+                    <div class="info-field-3" id="lockValue">--
+                    </div>
+                </div>
+                
+            <!-- Security Status Card 4 -->
+                <div class="security-status">
+                    <img src="PICTURES/MAIN LOGO.png" alt="Security Status Image" class="parcel-status-image">
+                    <h6>Security Status</h6>
+                    <p class="card-desc">Indicates whether the parcel box is currently secure.</p>
+
+                    <div class="info-field-4" id="securityValue">--
+                    </div>
+                </div>
+        </div>
+
+        <div class="tabs-container">
+            <!-- Tab Navigation Buttons -->
+            <div class="tab-buttons">
+                <button class="tab-btn active pink-tab" onclick="openTab(event, 'delivery-tab')">
+                    🚚 Delivery
+                </button>
+                <button class="tab-btn blue-tab" onclick="openTab(event, 'security-tab')">
+                    🛡️ Security
+                </button>
+                <button class="tab-btn green-tab" onclick="openTab(event, 'access-tab')">
+                    ⚙️ Access & System
+                </button>
+            </div>
+
+            <!-- Tab Panels (Content Area) -->
+            <div class="tab-content-wrapper">
+                
+                <!-- 1. Delivery Content Panel -->
+                <div id="delivery-tab" class="tab-panel active">
+                    <h2>Delivery Details</h2>
+                    <p>Latest hardware readings and saved delivery events.</p><div id="sensorSummary" class="info-panel">Waiting for readings...</div><h3>Recent records</h3><div id="historyTable">No records yet.</div>
+                
+                
+                
+                </div>
+
+                <!-- 2. Security Content Panel -->
+                <div id="security-tab" class="tab-panel">
+                    <h2>Security Alerts</h2>
+                    <p>Security alerts and system events recorded by PARCELITO.</p><div id="securityEvents">No security events yet.</div>
+                </div>
+
+                <!-- 3. Access & System Content Panel -->
+                <div id="access-tab" class="tab-panel">
+                    <h2>Access & System Status</h2>
+                    <div class="info-panel"><b>Current mode:</b> <span id="currentMode">Unknown</span> · <b>Last contact:</b> <span id="lastContact">Never</span></div>
+<div class="mode-buttons">
+<button onclick="sendDeviceCommand('AUTO')">AUTO</button><button onclick="sendDeviceCommand('MAINTENANCE')">MAINTENANCE</button><button onclick="sendDeviceCommand('SLEEP')">SLEEP</button><button onclick="sendDeviceCommand('WAKE')">WAKE</button>
+</div>
+<p>Maintenance controls only work while MAINTENANCE mode is active.</p><div class="mode-buttons">
+<button onclick="sendDeviceCommand('CHECK')">Read sensors</button><button onclick="sendDeviceCommand('TEST_LED_GREEN')">Test green LED</button><button onclick="sendDeviceCommand('TEST_LED_RED')">Test red LED</button><button onclick="sendDeviceCommand('TEST_BUZZER')">Test buzzer</button>
+</div>
+<p id="commandResult" role="status"></p><h3>Sleep history</h3><div id="sleepHistory">No sleep sessions yet.</div>
+<p class="small-note">Remote unlocking is disabled until the hardware safeguards and owner verification workflow are implemented.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+<script src="/dashboard.js"></script>
+</body>
+
+
+</html>

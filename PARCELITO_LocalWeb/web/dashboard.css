@@ -1,0 +1,269 @@
+/* --- Global Styles & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Crucial: includes padding and borders in total width/height calculations */
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Full height main container stretching to window bottom */
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8fafc;
+}
+
+/* --- Header Layout --- */
+header {
+    display: flex;
+    justify-content: space-between; /* Pushes left and right sections apart */
+    align-items: center;            /* Vertically centers all items */
+    padding: 12px 30px;
+    background-color: #eaf2ff;      /* Light blue header background */
+}
+
+/* Left side: Logo + Title */
+.left-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.left-header .logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.left-header h1 {
+    font-size: 1.4rem;
+    color: #2b3a67;
+    font-weight: 700;
+}
+
+/* Right side: System Status, Date & Profile */
+.real-time-display {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: #5c6b8a;
+}
+
+/* Header Green Status Dot */
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.divider {
+    color: #cbd5e1;
+}
+
+.profile-pic {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+/* --- Card Layout --- */
+
+/* Horizontal 4-card row container */
+.card-status {
+    display: flex;
+    gap: 15px;
+    padding: 20px 20px 0 20px;
+    width: 100%;
+}
+
+/* Base style for all 4 cards */
+.parcel-status,
+.parcel-weight,
+.lock-status,
+.security-status {
+    flex: 1;                            /* Forces equal width across all cards */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 20px 16px;
+    height: 210px;
+    border-radius: 16px;
+    border-style: solid;
+    border-width: 1.5px;
+}
+
+/* Card Themes */
+.parcel-status {
+    background-color: #fff0f3;
+    border-color: #ffccd5;
+}
+
+.parcel-weight {
+    background-color: #fffbeb;
+    border-color: #fde68a;
+}
+
+.lock-status {
+    background-color: #f0f7ff;
+    border-color: #bae6fd;
+}
+
+.security-status {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+/* Icons inside cards */
+.parcel-status-image {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.card-status h6 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.card-desc {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.35;
+    margin-bottom: 16px;
+    min-height: 32px;
+}
+
+/* Pill-shaped info field boxes */
+.info-field-1,
+.info-field-2,
+.info-field-3,
+.info-field-4 {
+    width: 100%;
+    min-height: 42px;
+    background-color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 20px;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.info-field-1 {
+    border: 1.5px solid #f9a8d4;
+    color: #16a34a;
+}
+
+.info-field-2 {
+    border: 1.5px solid #fde68a;
+    color: #1e293b;
+    font-size: 1.1rem;
+}   
+
+.info-field-3 {
+    border: 1.5px solid #bae6fd;
+    color: #16a34a;
+}   
+
+.info-field-4 {
+    border: 1.5px solid #bbf7d0;
+    color: #16a34a;
+}
+
+/* Green Status Dot */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+
+/* --- TABS CONTAINER --- */
+
+/* Outer tabs wrapper that expands downward */
+.tabs-container {
+    width: 100%;
+    padding: 20px;
+    flex: 1;                            /* Fills remaining space down to screen bottom */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tab navigation header row */
+.tab-buttons {
+    display: flex;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Tab button base */
+.tab-btn {
+    border: none;
+    outline: none;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 16px 16px 0 0;
+    cursor: pointer;
+    background-color: #e2e8f0;
+    color: #64748b;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Active tab button color themes */
+.tab-btn.pink-tab.active {
+    background-color: #ffe4e6;
+    color: #e11d48;
+}
+
+.tab-btn.blue-tab.active {
+    background-color: #e0e7ff;
+    color: #4338ca;
+}
+
+.tab-btn.green-tab.active {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+/* White tab content container stretching downward */
+.tab-content-wrapper {
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 0 16px 16px 16px;
+    padding: 24px;
+    flex: 1;                            /* Expands to fill tabs-container height */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Toggle visibility and height for active content panel */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}

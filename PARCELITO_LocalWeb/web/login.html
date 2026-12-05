@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Parcelito Login</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Zen+Dots&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="login-bg"> 
+        <!-- LEFT SIDE: Mascot / Branding Illustration -->
+        <div class="left-panel">
+            <div class="logo-stack">
+        <img src="PICTURES/MAIN LOGO.png" alt="logo" class="main-logo">
+        <img src="PICTURES/Parcelito word logo.png" alt="PARCELITO" class="parcelito-word-logo">
+</div>
+        </div>
+        
+        <!-- RIGHT SIDE: Login Form Panel -->
+        <div class="right-panel">
+            <h2>Welcome to PARCELITO!</h2>
+            <p class="kaomoji">≽^• ˕ •^≼</p>
+
+            <form id="login-form">
+                <input type="text" name="username" autocomplete="username" placeholder="Username" required>
+                <input type="password" name="password" autocomplete="current-password" placeholder="Password" required>
+
+                <div class="form-options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Login</button>
+
+                <div class="divider">OR</div>
+
+                <button type="button" class="btn-create" onclick="location.href='/signup.html'">Create an Account</button>
+            </form>
+        </div>
+    </div>
+
+<script>document.getElementById('login-form').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:f.get('username'),password:f.get('password')})});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');location.href='/dashboard.html';}catch(err){alert(err.message);}});</script>
+</body> 
+
+</html>
